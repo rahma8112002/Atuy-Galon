@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Kalian</title>
+<style>
+body { margin:0; padding:0; background:#ffe6f0; font-family:"Poppins",sans-serif; text-align:center; overflow-x:hidden;}
+.popup { position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); display:flex; align-items:center; justify-content:center; z-index:999;}
+.popup-box { background:white; padding:25px; border-radius:15px; width:80%; max-width:350px; text-align:center; font-size:18px; box-shadow:0 0 15px rgba(0,0,0,0.3); animation:scaleUp 0.4s ease forwards;}
+@keyframes scaleUp { from{transform:scale(.5); opacity:0;} to{transform:scale(1); opacity:1;} }
+button { margin:10px; padding:12px 25px; border:none; border-radius:10px; background:#ff4d6d; color:white; cursor:pointer; font-size:16px;}
+button:active { transform:scale(.95);}
+#content { display:none; animation:fadeIn 1.5s ease forwards; margin-top:30px; max-width:90%; margin:auto; text-align:left;}
+@keyframes fadeIn { from{opacity:0;} to{opacity:1;} }
+.heart { position:fixed; top:-10px; color:#ff2d55; font-size:25px; animation:fall linear infinite; pointer-events:none; }
+@keyframes fall { 0%{transform:translateY(0);} 100%{transform:translateY(120vh);} }
+video { width:90%; max-width:400px; border-radius:15px; margin-bottom:20px; }
+</style>
+</head>
+<body>
+
+<!-- POPUP 1 -->
+<div class="popup" id="popup1">
+    <div class="popup-box">
+        <p>Kalian sudah siap?</p>
+        <button onclick="nextPopup(1)">Oke</button>
+        <button onclick="nextPopup(1)">Iya</button>
+    </div>
+</div>
+
+<!-- POPUP 2 -->
+<div class="popup" id="popup2" style="display:none;">
+    <div class="popup-box">
+        <p>Yakin udah siap?</p>
+        <button onclick="nextPopup(2)">Yakin</button>
+        <button onclick="nextPopup(2)">Yakin banget kok!</button>
+    </div>
+</div>
+
+<!-- POPUP 3 -->
+<div class="popup" id="popup3" style="display:none;">
+    <div class="popup-box">
+        <p>Aku tanya sekali lagi, udah siap?</p>
+        <button onclick="nextPopup(3)">Siap</button>
+        <button onclick="nextPopup(3)">Siap banget</button>
+    </div>
+</div>
+
+<!-- POPUP Pantun -->
+<div class="popup" id="popupPantun" style="display:none;">
+    <div class="popup-box">
+        <p>
+        Jalan-jalan ke kota Malang,<br>
+        Mampir sebentar beli tahu.<br>
+        Kenangan kembali datang,<br>
+        Aku tahu kalian rindu aku 💖
+        </p>
+        <button id="btnNo">Enggak</button>
+        <button id="btnYes">IYAA KAMI RINDU BERAT</button>
+        <p id="msg"></p>
+    </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div id="content">
+    <video autoplay loop muted playsinline>
+        <source src="https://cdn.pixabay.com/vimeo/390727740/Heart-Animation-1-512.mp4" type="video/mp4">
+    </video>
+
+    <h1 style="text-align:center;">Untuk Kharin, Arin, Sonia, dan Farah 💖</h1>
+    <p style="font-size:16px;">
+Halo Kharin, Arin, Sonia, Farah.<br><br>
+
+Akhir-akhir ini aku sering teringat kalian—cara kita ketawa bareng, cerita random yang selalu bikin hari terasa lebih ringan, dan semua momen kecil yang sekarang terasa begitu berarti.<br><br>
+
+Jarak memang memisahkan kita, tapi rasanya ikatan persahabatan kita nggak pernah ikut menjauh. Ada banyak hal yang pengin aku ceritain, banyak tawa yang harusnya kita bagi bareng, dan banyak rindu yang nggak sempat diucapkan.<br><br>
+
+Semoga kalian di sana selalu baik, selalu kuat, dan selalu bahagia. Dan semoga suatu hari nanti, entah kapan, kita bisa ketemu lagi, ngobrol panjang seperti dulu, tanpa peduli waktu.<br><br>
+
+from ur Besties<br>
+<b>Dea Rahmadani</b>
+    </p>
+
+</div>
+
+<script>
+function nextPopup(num){
+    document.getElementById("popup"+num).style.display="none";
+    if(num===3){
+        document.getElementById("popupPantun").style.display="flex";
+    } else {
+        document.getElementById("popup"+(num+1)).style.display="flex";
+    }
+}
+
+let noClick=0;
+document.getElementById("btnNo").onclick = () => {
+    noClick++;
+    const msg = document.getElementById("msg");
+    if(noClick===1) msg.innerText="Ih gabisa di klik 😆";
+    if(noClick===2) msg.innerText="Hanya bisa klik IYAA AKU RINDU BERAT 😉";
+};
+
+document.getElementById("btnYes").onclick = () => {
+    const notif = document.createElement("div");
+    notif.style.position = "fixed";
+    notif.style.top = "50%";
+    notif.style.left = "50%";
+    notif.style.transform = "translate(-50%, -50%)";
+    notif.style.background = "white";
+    notif.style.padding = "20px";
+    notif.style.borderRadius = "10px";
+    notif.style.boxShadow = "0 0 10px rgba(0,0,0,0.3)";
+    notif.style.textAlign = "center";
+    notif.style.zIndex = "1000";
+
+    notif.innerHTML = `
+        <p>Aku juga rindu kalian ❤️</p>
+        <button id="btnLanjut" style="padding:10px 20px; border:none; background:#ff4d6d; color:white; border-radius:8px; cursor:pointer;">Lanjutkan</button>
+    `;
+
+    document.body.appendChild(notif);
+
+    document.getElementById("btnLanjut").onclick = () => {
+        notif.remove();
+        document.getElementById("popupPantun").style.display = "none";
+        document.getElementById("content").style.display = "block";
+        startHearts();
+    };
+};
+
+function startHearts(){
+    setInterval(()=>{
+        let h=document.createElement("div");
+        h.classList.add("heart");
+        h.innerHTML="❤";
+        h.style.left=Math.random()*100+"vw";
+        h.style.fontSize=(20+Math.random()*15)+"px";
+        h.style.animationDuration=(3+Math.random()*3)+"s";
+        document.body.appendChild(h);
+        setTimeout(()=>h.remove(),6000);
+    },300);
+}
+</script>
+
+</body>
+</html>
